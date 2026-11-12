@@ -1,9 +1,23 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentProfile } from "@/lib/profile";
 import { Card } from "@/components/Card";
 import NewNoteForm from "@/components/NewNoteForm";
 import TogglePinButton from "@/components/TogglePinButton";
 import { format } from "date-fns";
+
+function NotePollsLink() {
+  return (
+    <div className="mt-4 border-t-2 border-neo-ink pt-2">
+      <Link
+        href="/polls"
+        className="inline-flex min-h-11 items-center text-sm font-bold text-neo-ink underline underline-offset-4 hover:bg-neo-highlight"
+      >
+        Go to Polls →
+      </Link>
+    </div>
+  );
+}
 
 export default async function NotesPage() {
   const supabase = await createClient();
@@ -75,6 +89,7 @@ export default async function NotesPage() {
                 <p className="prose-league text-sm text-neo-ink">
                   {note.body}
                 </p>
+                <NotePollsLink />
               </Card>
             );
           }
@@ -95,6 +110,7 @@ export default async function NotesPage() {
                   </p>
                 </div>
               </div>
+              <NotePollsLink />
             </div>
           );
         })}
