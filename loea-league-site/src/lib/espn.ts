@@ -90,6 +90,7 @@ async function fetchEspnSeason(
 
   const res = await fetch(url, {
     headers: espnHeaders(),
+    signal: AbortSignal.timeout(8000),
     next: { revalidate: 3600 }, // history rarely changes — refresh hourly
   });
   if (!res.ok) return null;
@@ -217,6 +218,7 @@ export async function getEspnRoster(
 
   const res = await fetch(url, {
     headers: espnHeaders(),
+    signal: AbortSignal.timeout(8000),
     next: { revalidate: 300 }, // refresh every 5 minutes
   });
   if (!res.ok) return null;
@@ -298,6 +300,7 @@ async function getPlayerNames(
           players: { filterIds: { value: uniqueIds } },
         }),
       },
+      signal: AbortSignal.timeout(8000),
       next: { revalidate: 3600 },
     });
     if (!res.ok) return map;
@@ -330,6 +333,7 @@ export async function getEspnRecentActivity(
   try {
     const res = await fetch(url, {
       headers: espnHeaders(),
+      signal: AbortSignal.timeout(8000),
       next: { revalidate: 300 }, // refresh every 5 minutes
     });
     if (!res.ok) return [];
@@ -440,6 +444,7 @@ export async function getEspnStandings(): Promise<EspnStandings> {
 
   const res = await fetch(url, {
     headers: espnHeaders(),
+    signal: AbortSignal.timeout(8000),
     next: { revalidate: 300 }, // refresh every 5 minutes
   });
 

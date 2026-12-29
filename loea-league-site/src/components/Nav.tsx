@@ -41,22 +41,22 @@ export default async function Nav() {
 
   return (
     <header className="league-nav border-b-4 border-neo-ink bg-neo-paper sticky top-0 z-20">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div className="heritage-nav-inner mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <div className="flex min-w-0 items-center gap-4">
-          <Link href="/" className="flex shrink-0 items-center border-4 border-neo-ink bg-neo-highlight p-2 shadow-neo-sm">
+          <Link href="/" className="heritage-brand" aria-label="The League of Extraordinary Assholes — Home">
             <Image
               src="/LoEA6@4x.png"
-              alt="The League of Extraordinary Assholes"
+              alt="The League of Extraordinary Assholes — Est. 2013"
               width={649}
               height={240}
-              className="h-12 w-auto sm:h-16"
+              className="heritage-brand-image"
               priority
               unoptimized
             />
           </Link>
 
           {profile && (
-            <nav className="hidden flex-wrap items-center gap-1 xl:flex">
+            <nav aria-label="Main navigation" className="hidden flex-wrap items-center gap-1 xl:flex">
               {LINKS.map((link) =>
                 link.children ? (
                   <NavDropdown

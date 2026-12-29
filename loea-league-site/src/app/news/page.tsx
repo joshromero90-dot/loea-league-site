@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import Parser from "rss-parser";
 import { formatDistanceToNow } from "date-fns";
 import {
@@ -23,8 +24,8 @@ type NewsItem = {
   pubDate?: string;
 };
 
-async function getNews(): Promise<NewsItem[]> {
-  const parser = new Parser();
+const getNews = unstable_cache(async (): Promise<NewsItem[]> => {
+  const parser = new Parser({ timeout: 5000 });
   const results = await Promise.allSettled(
     FEEDS.map(async (feed) => {
       const parsed = await parser.parseURL(feed.url);
@@ -46,7 +47,7 @@ async function getNews(): Promise<NewsItem[]> {
     const dateB = b.pubDate ? new Date(b.pubDate).getTime() : 0;
     return dateB - dateA;
   });
-}
+}, ["league-nfl-rss"], { revalidate: 900 });
 
 const ACTIVITY_LABELS: Record<EspnActivityItem["kind"], string> = {
   trade: "🔄 Trade",
@@ -56,23 +57,14 @@ const ACTIVITY_LABELS: Record<EspnActivityItem["kind"], string> = {
 };
 
 export default async function NewsPage() {
-  let news: NewsItem[] = [];
-  let newsFailed = false;
-  try {
-    news = await getNews();
-  } catch {
-    newsFailed = true;
-  }
-
   const hasEspn = espnConfigured();
-  let activity: EspnActivityItem[] = [];
-  if (hasEspn) {
-    try {
-      activity = await getEspnRecentActivity();
-    } catch {
-      activity = [];
-    }
-  }
+  const [newsResult, activityResult] = await Promise.allSettled([
+    getNews(),
+    hasEspn ? getEspnRecentActivity() : Promise.resolve([] as EspnActivityItem[]),
+  ]);
+  const news = newsResult.status === "fulfilled" ? newsResult.value : [];
+  const newsFailed = newsResult.status === "rejected";
+  const activity = activityResult.status === "fulfilled" ? activityResult.value : [];
 
   return (
     <div className="mx-auto max-w-2xl">

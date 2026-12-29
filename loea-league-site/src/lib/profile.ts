@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
 export type Profile = {
@@ -8,7 +9,9 @@ export type Profile = {
   created_at: string;
 };
 
-export async function getCurrentProfile(): Promise<Profile | null> {
+// Request-scoped memoization: share one lookup across the navigation and page.
+// React clears this cache between requests; manager data is never shared.
+export const getCurrentProfile = cache(async (): Promise<Profile | null> => {
   const supabase = await createClient();
   const {
     data: { user },
@@ -22,4 +25,4 @@ export async function getCurrentProfile(): Promise<Profile | null> {
     .single();
 
   return (profile as Profile) ?? null;
-}
+});

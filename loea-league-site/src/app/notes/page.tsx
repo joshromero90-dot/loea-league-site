@@ -103,7 +103,7 @@ export default async function NotesPage() {
                 )}
               </div>
               {titleRow}
-              <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-hover:grid-rows-[1fr]">
+              <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr]">
                 <div className="overflow-hidden">
                   <p className="prose-league pt-2 text-sm text-neo-ink">
                     {note.body}
